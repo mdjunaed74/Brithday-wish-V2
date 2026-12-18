@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>This Little World Is Just For You — 06 April 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <button type="button" id="langToggleBtn" class="lang-toggle-btn" data-i18n="langToggle">English</button>
+
+  <div id="birthdayGate" class="gate-overlay" aria-hidden="true">
+    <div class="gate-card">
+      <p class="gate-date" data-i18n="birthdayDateLabel">০৬ এপ্রিল ২০২৭</p>
+      <h2 data-i18n="gateTitle">Birthday Passcode</h2>
+      <p class="gate-sub" data-i18n="gateSubtitle">এই বিশেষ দিনটি উপভোগ করতে Birthday Password দিন।</p>
+      <form id="birthdayGateForm">
+        <input type="password" id="birthdayPasswordInput" data-i18n-placeholder="gatePlaceholder" placeholder="Birthday Password লিখুন" autocomplete="off" required />
+        <p id="birthdayGateError" class="gate-error" role="alert"></p>
+        <button type="submit" class="gold-btn full-width" data-i18n="gateSubmit">প্রবেশ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <section id="welcomeScreen" class="welcome-screen" aria-label="Welcome Screen">
+    <canvas id="welcomeParticlesCanvas" class="particles-canvas"></canvas>
+    <div class="welcome-content">
+      <div class="royal-logo" aria-hidden="true">✦ 06.04.2027 ✦</div>
+      <h1 class="welcome-heading" data-i18n="welcomeHeading">This Little World Is Just For You</h1>
+      <button type="button" id="beginCelebrationBtn" class="gold-btn welcome-cta" data-i18n="beginBtn">Begin The Celebration</button>
+    </div>
+  </section>
+
+  <main id="birthdayExperience" class="portal-main">
+    <section id="heroSection" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-on-scroll">
+          <p class="eyebrow" data-i18n="heroSub">Midnight Gold Celebration</p>
+          <h2 class="hero-date" data-i18n="birthdayDateLabel">০৬ এপ্রিল ২০২৭</h2>
+          <p class="hero-lead" data-i18n="welcomeHeading">This Little World Is Just For You</p>
+          <span class="scroll-indicator" data-i18n="scrollHint">নিচে স্ক্রল করুন</span>
+        </div>
+        <div class="hero-collage reveal-on-scroll">
+          <div id="heroMainPhoto" class="hero-main-frame"></div>
+          <div id="heroSubPhotos" class="hero-sub-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallerySection" class="portal-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="galleryTitle">Photo Memories Gallery</h2>
+          <p data-i18n="gallerySub">হাতড়ে পাওয়া কিছু অমূল্য মুহূর্ত</p>
+        </header>
+        <div id="masonryGalleryGrid" class="masonry-grid"></div>
+      </div>
+    </section>
+
+    <section id="videosSection" class="portal-section alt-surface">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="videoTitle">Video Memories</h2>
+          <p data-i18n="videoSub">চলমান স্মৃতির সোনালি রিল</p>
+        </header>
+        <div class="film-player-stage reveal-on-scroll">
+          <video id="customVideoPlayer" class="custom-video-player" controls playsinline preload="metadata"></video>
+          <div id="activeVideoMeta" class="video-meta-box"></div>
+        </div>
+        <div id="filmStripList" class="film-strip reveal-on-scroll"></div>
+      </div>
+    </section>
+
+    <section id="lettersSection" class="portal-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="lettersTitle">Special Letters</h2>
+          <p data-i18n="lettersSub">হৃদয়ের গভীর থেকে লেখা চিঠি</p>
+        </header>
+        <article class="letter-paper reveal-on-scroll">
+          <div class="letter-header">
+            <h3 id="letterTitle" class="letter-title"></h3>
+            <span id="letterDate" class="letter-date"></span>
+          </div>
+          <div id="letterBody" class="letter-body"></div>
+          <div class="letter-nav">
+            <button type="button" id="prevLetterBtn" class="outline-gold-btn" data-i18n="prevLetter">আগের চিঠি</button>
+            <button type="button" id="nextLetterBtn" class="outline-gold-btn" data-i18n="nextLetter">পরের চিঠি</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="timelineSection" class="portal-section alt-surface">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="timelineTitle">Memory Timeline</h2>
+          <p data-i18n="timelineSub">সিনেমার গল্পের মতো সাজানো সময়রেখা</p>
+        </header>
+        <div id="storyTimelineList" class="timeline-track"></div>
+      </div>
+    </section>
+
+    <section id="musicSection" class="portal-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="musicTitle">Music Corner</h2>
+          <p data-i18n="musicSub">Golden Vinyl Player — আপনার পছন্দের সুর</p>
+        </header>
+        <div class="vinyl-deck reveal-on-scroll">
+          <div class="turntable-box">
+            <div id="goldenVinylDisc" class="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-label">✦ 06.04 ✦</div>
+            </div>
+            <div id="vinylTonearm" class="vinyl-tonearm" aria-hidden="true"></div>
+          </div>
+          <div class="vinyl-controls-panel">
+            <p id="vinylTrackTitle" class="vinyl-now-playing">—</p>
+            <div class="vinyl-buttons">
+              <button type="button" id="vinylPrevBtn" class="outline-gold-btn">⏮</button>
+              <button type="button" id="vinylPlayPauseBtn" class="gold-btn vinyl-play-btn">▶</button>
+              <button type="button" id="vinylNextBtn" class="outline-gold-btn">⏭</button>
+            </div>
+            <audio id="vinylAudioElement" preload="metadata"></audio>
+            <div class="playlist-wrap">
+              <h3 data-i18n="playlistLabel">প্লেলিস্ট</h3>
+              <div id="vinylPlaylist" class="playlist-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cakeSection" class="portal-section alt-surface">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="cakeTitle">Birthday Cake &amp; Lantern Spark</h2>
+          <p data-i18n="cakeSub">মোমবাতি নেভাতে বা সোনালি আলো ছড়াতে ট্যাপ করুন</p>
+        </header>
+        <div id="cakeStage" class="lantern-cake-stage reveal-on-scroll">
+          <div id="lanternSparkField" class="spark-field" aria-hidden="true"></div>
+          <div class="royal-cake-visual">
+            <div class="cake-candle">
+              <span id="cakeFlame" class="candle-flame"></span>
+            </div>
+            <div class="cake-tier tier-top"></div>
+            <div class="cake-tier tier-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+          <button type="button" id="blowCandleBtn" class="gold-btn" data-i18n="blowCandleBtn">মোমবাতি নেভান ও আলো ছড়ান</button>
+          <div id="cakeWishReveal" class="cake-wish-box">
+            <p id="cakeWishText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surpriseSection" class="portal-section">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="surpriseTitle">Secret Surprise</h2>
+          <p data-i18n="surpriseSub">সোনালি ফয়েল ঘষে বা ট্যাপ করে গোপন বার্তা দেখুন</p>
+        </header>
+        <div class="scratch-card-wrap reveal-on-scroll">
+          <div class="scratch-card-box">
+            <div id="scratchRevealContent" class="scratch-underlay"></div>
+            <canvas id="scratchFoilCanvas" class="scratch-foil-canvas"></canvas>
+          </div>
+          <button type="button" id="resetScratchBtn" class="outline-gold-btn" data-i18n="resetScratchBtn">আবার ঢেকে দিন</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="finalWishSection" class="portal-section alt-surface">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <h2 data-i18n="finalWishTitle">Final Wish</h2>
+          <p data-i18n="finalWishSub">চিরকালীন শুভকামনা</p>
+        </header>
+        <div class="keepsake-frame-card reveal-on-scroll">
+          <div id="finalWishPhoto" class="keepsake-photo"></div>
+          <div class="keepsake-copy">
+            <p id="finalWishBody" class="keepsake-wish-text"></p>
+            <span class="keepsake-seal" data-i18n="birthdayDateLabel">০৬ এপ্রিল ২০২৭</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="endingSection" class="ending-screen">
+      <canvas id="endingParticlesCanvas" class="particles-canvas"></canvas>
+      <div class="ending-content">
+        <p class="ending-date" data-i18n="birthdayDateLabel">০৬ এপ্রিল ২০২৭</p>
+        <p class="ending-quote" data-i18n="endingQuote">তারাদের দিগন্তে ছড়িয়ে থাকুক আমাদের সব সুন্দর স্মৃতি।</p>
+        <button type="button" id="replayPortalBtn" class="outline-gold-btn" data-i18n="replayBtn">আবার শুরু থেকে দেখুন</button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="lightboxModal" class="lightbox-modal" aria-hidden="true">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close">✕</button>
+    <button type="button" id="lightboxPrev" class="lightbox-nav prev" aria-label="Previous">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" id="lightboxNext" class="lightbox-nav next" aria-label="Next">›</button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/firebase-init.js"></script>
+  <script src="js/birthday-auth.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/content-loader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
